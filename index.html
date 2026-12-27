@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2027 은빛성경학교 안내</title>
+  <meta name="description" content="신동교회 2027 은빛성경학교 일정과 기도제목, 주보 광고와 안내 문구를 담은 안내 페이지입니다." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-elev: #FFFFFF;
+      --bg-soft: #F4F4F2;
+      --ink: #111111;
+      --ink-muted: #6A6A6A;
+      --border: #E3E3DF;
+      --border-strong: #111111;
+      --r: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E0E0E;
+        --bg-elev: #161616;
+        --bg-soft: #1E1E1E;
+        --ink: #F2F2F0;
+        --ink-muted: #9B9B96;
+        --border: #2B2B2B;
+        --border-strong: #F2F2F0;
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Pretendard Variable", "Malgun Gothic", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
+      min-width: 0;
+    }
+
+    header.top {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+    header.top h1 {
+      margin: 0;
+      font-family: "Hahmlet", "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    header.top .sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    /* 회차 선택 */
+    .round-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+    .chip {
+      flex: 0 1 auto;
+      max-width: 100%;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .chip:active { transform: scale(0.97); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 16px;
+      margin-bottom: 12px;
+    }
+    .card-h {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-h h2 {
+      margin: 0;
+      font-family: "Hahmlet", "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    /* 기본 정보 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 9px 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .info-grid .k { color: var(--ink-muted); font-weight: 600; font-size: 13.5px; padding-top: 2px; }
+    .info-grid .v { color: var(--ink); font-weight: 600; word-break: keep-all; }
+    .info-card-title {
+      margin: 0 0 14px;
+      font-family: "Hahmlet", "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    /* 타임테이블 */
+    .tt-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tt-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .tt-row:first-child { padding-top: 2px; }
+    .tt-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+    .tt-title { font-size: 15px; font-weight: 600; color: var(--ink); word-break: keep-all; }
+    .tt-meta { font-size: 13px; color: var(--ink-muted); margin-top: 2px; word-break: keep-all; }
+
+    /* 기도제목 */
+    .pray-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: pray;
+    }
+    .pray-list li {
+      counter-increment: pray;
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .pray-list li:last-child { border-bottom: none; padding-bottom: 2px; }
+    .pray-list li::before {
+      content: counter(pray, decimal-leading-zero);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 3px;
+      letter-spacing: 0.02em;
+    }
+
+    /* 복사 영역 */
+    .copy-box {
+      white-space: pre-wrap;
+      line-height: 1.75;
+      font-size: 14.5px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      user-select: text;
+      -webkit-user-select: text;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .note-line {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 10px 2px 0;
+      line-height: 1.5;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 0.95; }
+
+    /* 하단 탭바 */
+    nav.tabs {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      z-index: 30;
+    }
+    nav.tabs button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 2px;
+      min-height: 48px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    nav.tabs button .ic {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-muted);
+    }
+    nav.tabs button .ic svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    nav.tabs button.active { color: var(--ink); }
+    nav.tabs button.active .ic { color: var(--ink); }
+    nav.tabs button.active .ic svg { stroke-width: 2.2; }
+
+    footer.foot {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    @media (min-width: 560px) {
+      .app { padding-left: 24px; padding-right: 24px; }
+      header.top h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <p class="eyebrow">신동교회 · 2027</p>
+      <h1>은빛성경학교</h1>
+      <p class="sub">말씀과 교제로 은혜를 나누는 은빛세대 성경학교</p>
+    </header>
+
+    <div class="round-bar" role="tablist" aria-label="회차 선택">
+      <button type="button" class="chip active" data-round="1" role="tab" aria-selected="true">1차 · 2027년 2월 20일(토)~21일(주일)</button>
+      <button type="button" class="chip" data-round="2" role="tab" aria-selected="false">2차 · 하반기 (확정 전)</button>
+    </div>
+
+    <!-- TAB 1: 일정 -->
+    <section class="panel active" id="panel-schedule" role="tabpanel" aria-label="일정">
+      <div class="card" id="infoCard"></div>
+      <div class="card">
+        <div class="card-h">
+          <h2>타임테이블</h2>
+          <span class="badge" id="ttRoundBadge">1차</span>
+        </div>
+        <div id="ttList"></div>
+        <p class="note-line">세부 순서와 시간은 확정되는 대로 업데이트됩니다.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 기도 -->
+    <section class="panel" id="panel-prayer" role="tabpanel" aria-label="기도">
+      <div class="card">
+        <div class="card-h">
+          <h2>기도제목</h2>
+          <span class="badge">함께 기도해 주세요</span>
+        </div>
+        <ol class="pray-list" id="prayList"></ol>
+      </div>
+    </section>
+
+    <!-- TAB 3: 안내 -->
+    <section class="panel" id="panel-promo" role="tabpanel" aria-label="안내">
+      <div class="card">
+        <div class="card-h">
+          <h2>주보 광고</h2>
+          <button type="button" class="btn" id="copyBulletinBtn">복사</button>
+        </div>
+        <div class="copy-box" id="bulletinBox"></div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <h2>문자 · 카톡 안내</h2>
+          <button type="button" class="btn" id="copySmsBtn">복사</button>
+        </div>
+        <div class="copy-box" id="smsBox"></div>
+      </div>
+      <p class="note-line">문의 · 신동교회 사무실 · 위 문구는 복사 버튼으로 그대로 옮겨 쓰실 수 있습니다.</p>
+    </section>
+
+    <footer class="foot">신동교회 · 2027 은빛성경학교</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
+
+  <nav class="tabs" aria-label="하단 메뉴">
+    <button type="button" class="active" data-tab="schedule">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg></span>
+      <span>일정</span>
+    </button>
+    <button type="button" data-tab="prayer">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5v15M7 9.5h10"/></svg></span>
+      <span>기도</span>
+    </button>
+    <button type="button" data-tab="promo">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2.5L15 19V5l-7.5 4H5a1 1 0 0 0-1 1zM18.5 9.5a3.5 3.5 0 0 1 0 5"/></svg></span>
+      <span>안내</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      var INFO = {
+        "1": {
+          title: "2027년 1차 은빛성경학교",
+          date: "2027년 2월 20일(토) ~ 21일(주일)",
+          time: "1박 2일 (세부 시간 확정 전)",
+          place: "신동교회 본당 · 교육관",
+          theme: "주제 확정 전",
+          target: "신동교회 은빛세대 어르신",
+          contact: "신동교회 사무실"
+        },
+        "2": {
+          title: "2027년 2차 은빛성경학교",
+          date: "2027년 하반기 (일정 확정 전)",
+          time: "오전 9:30 ~ 오후 3:30",
+          place: "신동교회 본당 · 교육관",
+          theme: "주제 확정 전",
+          target: "신동교회 은빛세대 어르신",
+          contact: "신동교회 사무실"
+        }
+      };
+
+      var TIMETABLE = {
+        "1": [
+          { time: "09:30~10:00", title: "접수 · 차 나눔 · 찬양", speaker: "안내 · 찬양팀", place: "로비 / 본당" },
+          { time: "10:00~10:40", title: "여는 예배", speaker: "담당 교역자", place: "본당" },
+          { time: "10:40~11:30", title: "강사 교육 1 (성경 강의)", speaker: "강사 미정", place: "본당" },
+          { time: "11:30~12:00", title: "소그룹 나눔 · 기도", speaker: "조별 인도자", place: "교육관" },
+          { time: "12:00~13:20", title: "점심 식사 및 휴식", speaker: "봉사팀", place: "친교실" },
+          { time: "13:20~14:10", title: "강사 교육 2 (특강·간증)", speaker: "강사 미정", place: "본당" },
+          { time: "14:10~14:50", title: "레크리에이션 · 교제", speaker: "진행자 미정", place: "본당" },
+          { time: "14:50~15:30", title: "닫는 예배 · 파송 및 기념촬영", speaker: "담당 교역자", place: "본당" }
+        ],
+        "2": [
+          { time: "09:30~10:00", title: "접수 · 차 나눔 · 찬양", speaker: "안내 · 찬양팀", place: "로비 / 본당" },
+          { time: "10:00~10:40", title: "여는 예배", speaker: "담당 교역자", place: "본당" },
+          { time: "10:40~11:30", title: "강사 교육 1 (성경 강의)", speaker: "강사 미정", place: "본당" },
+          { time: "12:00~13:20", title: "점심 식사 및 휴식", speaker: "봉사팀", place: "친교실" },
+          { time: "13:20~14:10", title: "강사 교육 2 (실천·나눔)", speaker: "강사 미정", place: "본당" },
+          { time: "14:30~15:30", title: "닫는 예배 · 수료 및 기념촬영", speaker: "담당 교역자", place: "본당" }
+        ]
+      };
+
+      var PRAYERS = [
+        "은빛성경학교를 통해 어르신들께서 말씀의 위로와 기쁨을 풍성히 누리시도록",
+        "말씀을 전하시는 강사님들께 성령의 지혜와 건강을 더해 주시도록",
+        "오고 가는 길과 모든 일정 가운데 안전과 건강을 지켜 주시도록",
+        "섬기는 교역자와 봉사자들이 한마음으로 기쁘게 헌신하도록",
+        "2027년 1·2회차 은빛성경학교가 교회의 아름다운 세대 연합의 통로가 되도록"
+      ];
+
+      var curRound = "1";
+      var curTab = "schedule";
+      var toastTimer = null;
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function makeBulletin(r) {
+        var info = INFO[r];
+        return "[" + info.title + "]\n" +
+          "말씀과 교제로 은혜를 나누는 은빛성경학교에 어르신 여러분을 초대합니다.\n\n" +
+          "• 일시: " + info.date + " " + info.time + "\n" +
+          "• 장소: " + info.place + "\n" +
+          "• 주제: " + info.theme + "\n" +
+          "• 대상: " + info.target + "\n" +
+          "• 문의: " + info.contact + "\n\n" +
+          "점심 식사와 따뜻한 다과가 준비됩니다. 많은 관심과 기도를 부탁드립니다.";
+      }
+
+      function makeSms(r) {
+        var info = INFO[r];
+        return "어르신, 평안하신지요? 신동교회입니다.\n" +
+          info.title + "에 초대합니다.\n" +
+          "- 일시: " + info.date + " " + info.time + "\n" +
+          "- 장소: " + info.place + "\n" +
+          "식사와 다과도 준비되어 있으니 편한 마음으로 함께해 주세요.\n" +
+          "문의: " + info.contact;
+      }
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1600);
+      }
+
+      function copyText(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            toast("복사했어요");
+          }, function () {
+            fallbackCopy(txt);
+          });
+          return;
+        }
+        fallbackCopy(txt);
+      }
+
+      function fallbackCopy(txt) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.style.top = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        toast(ok ? "복사했어요" : "글자를 길게 눌러 복사해 주세요");
+      }
+
+      function renderInfo() {
+        var info = INFO[curRound];
+        var box = document.getElementById("infoCard");
+        box.innerHTML =
+          '<h2 class="info-card-title">' + esc(info.title) + '</h2>' +
+          '<div class="info-grid">' +
+            '<span class="k">일시</span><span class="v">' + esc(info.date) + ' · ' + esc(info.time) + '</span>' +
+            '<span class="k">장소</span><span class="v">' + esc(info.place) + '</span>' +
+            '<span class="k">주제</span><span class="v">' + esc(info.theme) + '</span>' +
+            '<span class="k">대상</span><span class="v">' + esc(info.target) + '</span>' +
+            '<span class="k">문의</span><span class="v">' + esc(info.contact) + '</span>' +
+          '</div>';
+      }
+
+      function renderTT() {
+        var list = TIMETABLE[curRound] || [];
+        document.getElementById("ttRoundBadge").textContent = curRound + "차";
+        var el = document.getElementById("ttList");
+        if (!list.length) {
+          el.innerHTML = '<p class="note-line">타임테이블은 확정되는 대로 안내드립니다.</p>';
+          return;
+        }
+        el.innerHTML = list.map(function (x) {
+          return '<div class="tt-row">' +
+            '<div class="tt-time">' + esc(x.time) + '</div>' +
+            '<div><div class="tt-title">' + esc(x.title) + '</div>' +
+            '<div class="tt-meta">' + esc(x.speaker) + (x.place ? ' · ' + esc(x.place) : '') + '</div></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      function renderPray() {
+        var el = document.getElementById("prayList");
+        el.innerHTML = PRAYERS.map(function (p) {
+          return '<li>' + esc(p) + '</li>';
+        }).join("");
+      }
+
+      function renderPromo() {
+        document.getElementById("bulletinBox").textContent = makeBulletin(curRound);
+        document.getElementById("smsBox").textContent = makeSms(curRound);
+      }
+
+      function renderAll() {
+        document.querySelectorAll(".round-bar .chip").forEach(function (c) {
+          var on = c.getAttribute("data-round") === curRound;
+          c.classList.toggle("active", on);
+          c.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderInfo();
+        renderTT();
+        renderPromo();
+      }
+
+      function switchTab(t) {
+        curTab = t;
+        document.querySelectorAll("nav.tabs button").forEach(function (b) {
+          var on = b.getAttribute("data-tab") === t;
+          b.classList.toggle("active", on);
+          if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+        });
+        document.querySelectorAll(".panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "panel-" + t);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll(".round-bar .chip").forEach(function (c) {
+        c.onclick = function () {
+          curRound = c.getAttribute("data-round");
+          renderAll();
+        };
+      });
+
+      document.querySelectorAll("nav.tabs button").forEach(function (b) {
+        b.onclick = function () { switchTab(b.getAttribute("data-tab")); };
+      });
+
+      document.getElementById("copyBulletinBtn").onclick = function () {
+        copyText(makeBulletin(curRound));
+      };
+      document.getElementById("copySmsBtn").onclick = function () {
+        copyText(makeSms(curRound));
+      };
+
+      renderPray();
+      renderAll();
+      switchTab(curTab);
+    })();
+  </script>
+</body>
+</html>
